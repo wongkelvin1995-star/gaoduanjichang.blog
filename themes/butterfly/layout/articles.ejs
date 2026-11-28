@@ -1,0 +1,61 @@
+<%
+  const posts = page.posts ? page.posts.toArray() : site.posts.sort('-date').toArray();
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">全部文章</span>
+    </nav>
+
+    <div class="section-header">
+      <h1 class="section-title" style="font-size:1.45rem;">全部原创技术文章</h1>
+      <span style="font-size:0.86rem;color:var(--text-muted);">共 <%= site.posts.length %> 篇</span>
+    </div>
+
+    <div class="article-list">
+      <% posts.forEach(function(post) {
+        const postUrl = '/' + post.path.replace(/index\.html$/, '');
+        const coverSrc = post.cover || '/images/cover-default.svg';
+        const firstCat = post.categories && post.categories.length ? post.categories.toArray()[0] : null;
+        const catUrl = firstCat ? '/' + firstCat.path.replace(/index\.html$/, '') : '/categories/';
+        const catName = firstCat ? firstCat.name : '高端机场研究';
+      %>
+        <article class="article-card">
+          <a class="article-card-cover" href="<%= postUrl %>">
+            <img src="<%= coverSrc %>" width="440" height="275" loading="lazy" alt="<%= post.title %>">
+          </a>
+          <div class="article-card-body">
+            <div>
+              <h2 class="article-card-title"><a href="<%= postUrl %>"><%= post.title %></a></h2>
+              <p class="article-card-excerpt"><%= clean_excerpt(post, 125) %></p>
+            </div>
+            <div class="article-card-meta">
+              <div class="meta-left">
+                <span><%= post.date ? post.date.format('YYYY-MM-DD') : '' %></span>
+                <a class="meta-cat" href="<%= catUrl %>"><%= catName %></a>
+              </div>
+              <a href="<%= postUrl %>" style="font-weight:600;">阅读全文 →</a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+
+    <% if (page.total > 1) { %>
+      <nav class="pagination" aria-label="文章分页">
+        <% if (page.prev_link) { %>
+          <a class="page-num" href="<%= page.prev_link %>">上一页</a>
+        <% } %>
+        <% for (let i = 1; i <= page.total; i++) {
+          const pUrl = i === 1 ? '/articles/' : '/articles/page/' + i + '/';
+        %>
+          <a class="page-num <%= i === page.current ? 'current' : '' %>" href="<%= pUrl %>"><%= i %></a>
+        <% } %>
+        <% if (page.next_link) { %>
+          <a class="page-num" href="<%= page.next_link %>">下一页</a>
+        <% } %>
+      </nav>
+    <% } %>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

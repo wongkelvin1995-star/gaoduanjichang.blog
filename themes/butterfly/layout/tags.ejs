@@ -1,0 +1,20 @@
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">标签中心</span>
+    </nav>
+
+    <div class="article-shell">
+      <h1 class="article-h1">全站标签索引</h1>
+      <p style="margin:0 0 18px;color:var(--text-secondary);">按技术名词、线路类型、流媒体平台与应用场景聚合的专题标签。</p>
+      <div class="tag-cloud" style="gap:10px;">
+        <% site.tags.sort('-length').forEach(function(t) { %>
+          <a class="tag-pill" style="font-size:0.9rem;padding:6px 14px;" href="/<%= t.path.replace(/index\.html$/, '') %>">
+            <%= t.name %> <span style="color:var(--text-muted);font-size:0.8rem;">(<%= t.length %>)</span>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

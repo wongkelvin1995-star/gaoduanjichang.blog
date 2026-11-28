@@ -1,0 +1,50 @@
+<%
+  const airportsData = get_airports();
+  const brands = airportsData.brands || [];
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span aria-current="page">机场品牌资料库</span>
+    </nav>
+
+    <div class="article-shell" style="margin-bottom:20px;">
+      <h1 class="article-h1">机场品牌研究资料库</h1>
+      <p style="margin:0 0 12px;color:var(--text-secondary);">
+        共收录 <strong><%= airportsData.totalBrands %></strong> 家机场服务商公开历史档案与 <strong><%= airportsData.totalPlans %></strong> 条套餐价格记录（核验日期：<%= airportsData.generatedAt %>）。展示序号为编辑资料整理顺序，不代表实测性能排名。
+      </p>
+      <div style="font-size:0.86rem;color:var(--text-muted);">
+        说明：所有资料均标明来源与局限，存在口径冲突的品牌已单独标注。了解评估标准请参阅 <a href="/methodology/">研究标准</a> 与 <a href="/disclosure/">推广关系披露</a>。
+      </div>
+    </div>
+
+    <div class="brand-grid">
+      <% brands.forEach(function(b) {
+        const firstPlan = b.plans && b.plans[0] ? b.plans[0] : null;
+      %>
+        <article class="brand-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge">序号 #<%= b.order %></span>
+              <span style="font-size:0.78rem;color:var(--text-muted);"><%= b.verificationDate %></span>
+            </div>
+            <h2 style="margin:0 0 4px;font-size:1.12rem;">
+              <a href="<%= b.url %>" style="color:var(--text-main);"><%= b.name %></a>
+            </h2>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;"><%= b.enName %> · 收录 <%= b.planCount %> 条套餐记录</div>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.55;">
+              <%= b.summary.slice(0, 95) %>…
+            </p>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;">
+            <span>参考起步：<strong><%= firstPlan ? firstPlan.price : '待核实' %></strong></span>
+            <a href="<%= b.url %>" style="font-weight:600;">查看26章档案 →</a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

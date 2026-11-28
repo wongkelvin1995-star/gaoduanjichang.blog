@@ -1,0 +1,52 @@
+<%
+  const airportsData = get_airports();
+  const brands = airportsData.brands || [];
+  const posts = site.posts.sort('-date').toArray();
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">网站地图</span>
+    </nav>
+
+    <div class="article-shell prose">
+      <h1 class="article-h1">HTML 网站地图</h1>
+      <p>以下列出 gaoduanjichang.blog 全部核心栏目、分类、品牌研究档案与原创技术文章，XML Sitemap 请访问 <a href="/sitemap.xml">/sitemap.xml</a>。</p>
+
+      <h2>一、核心栏目与功能页</h2>
+      <ul>
+        <li><a href="/">首页 — 2026 高端机场推荐</a></li>
+        <li><a href="/recommend/">机场推荐与综合对比</a></li>
+        <li><a href="/tutorials/">专业网络线路技术专题</a></li>
+        <li><a href="/articles/">全部原创文章列表</a></li>
+        <li><a href="/airports/">机场品牌研究资料库（<%= brands.length %> 家）</a></li>
+        <li><a href="/categories/">八大内容分类</a></li>
+        <li><a href="/archives/">文章时间归档</a></li>
+        <li><a href="/methodology/">Premium Network Evaluation 研究标准</a></li>
+        <li><a href="/about/">关于本站</a> | <a href="/contact/">联系与纠错</a> | <a href="/disclosure/">推广披露</a> | <a href="/privacy/">隐私政策</a></li>
+      </ul>
+
+      <h2>二、八大内容分类</h2>
+      <ul>
+        <% (theme.categories_meta || []).forEach(function(cm) { %>
+          <li><a href="<%= cm.url %>"><%= cm.name %></a> — <%= cm.desc %></li>
+        <% }); %>
+      </ul>
+
+      <h2>三、18 家机场品牌研究档案</h2>
+      <ul>
+        <% brands.forEach(function(b) { %>
+          <li><a href="<%= b.url %>"><%= b.name %>（<%= b.enName %>）</a> — 收录 <%= b.planCount %> 条套餐记录</li>
+        <% }); %>
+      </ul>
+
+      <h2>四、全部原创技术文章（<%= posts.length %> 篇）</h2>
+      <ul>
+        <% posts.forEach(function(p) { %>
+          <li><a href="/<%= p.path.replace(/index\.html$/, '') %>"><%= p.title %></a>（<%= p.date ? p.date.format('YYYY-MM-DD') : '' %>）</li>
+        <% }); %>
+      </ul>
+    </div>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

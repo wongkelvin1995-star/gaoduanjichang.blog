@@ -1,0 +1,99 @@
+<%
+  const allPosts = site.posts.sort('-date').toArray();
+  const featured = get_featured_posts(site).slice(0, 5);
+  const latest = allPosts.slice(0, 5);
+  const catsMeta = theme.categories_meta || [];
+
+  // Dynamic monthly archives map
+  const monthMap = new Map();
+  allPosts.forEach(function(p) {
+    if (!p.date) return;
+    const ym = p.date.format('YYYY-MM');
+    const label = p.date.format('YYYY 年 MM 月');
+    const url = '/archives/' + p.date.format('YYYY/MM') + '/';
+    if (!monthMap.has(ym)) monthMap.set(ym, { label, url, count: 0 });
+    monthMap.get(ym).count += 1;
+  });
+  const archivesList = Array.from(monthMap.values()).slice(0, 8);
+%>
+<aside class="sidebar" aria-label="侧边栏">
+  <!-- 1. 站内搜索 -->
+  <section class="widget">
+    <h2 class="widget-title">站内搜索</h2>
+    <form class="sidebar-search-form js-search-form" action="/search/" method="get" role="search">
+      <input type="search" name="q" placeholder="输入关键词搜索..." aria-label="侧边栏搜索">
+      <button type="submit">检索</button>
+    </form>
+  </section>
+
+  <!-- 2. 关于本站 -->
+  <section class="widget">
+    <h2 class="widget-title">关于本站</h2>
+    <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">
+      <%= theme.brand.author_bio %>
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.82rem;">
+      <a href="/methodology/">研究标准 →</a>
+      <a href="/airports/">18家品牌资料库 →</a>
+    </div>
+  </section>
+
+  <!-- 3. 推荐阅读 -->
+  <section class="widget">
+    <h2 class="widget-title">推荐阅读</h2>
+    <ul class="widget-list">
+      <% featured.forEach(function(p) { %>
+        <li><a href="/<%= p.path.replace(/index\.html$/, '') %>"><%= p.title %></a></li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <!-- 4. 最新文章 -->
+  <section class="widget">
+    <h2 class="widget-title">最新文章</h2>
+    <ul class="widget-list">
+      <% latest.forEach(function(p) { %>
+        <li><a href="/<%= p.path.replace(/index\.html$/, '') %>"><%= p.title %></a></li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <!-- 5. 文章分类 -->
+  <section class="widget">
+    <h2 class="widget-title">文章分类</h2>
+    <ul class="widget-list">
+      <% catsMeta.forEach(function(cm) {
+        const catObj = site.categories.findOne({ name: cm.name });
+        const cnt = catObj ? catObj.length : 0;
+      %>
+        <li>
+          <a href="<%= cm.url %>"><%= cm.name %></a>
+          <span class="count-badge"><%= cnt %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <!-- 6. 文章归档 -->
+  <section class="widget">
+    <h2 class="widget-title">文章归档</h2>
+    <ul class="widget-list">
+      <% archivesList.forEach(function(ar) { %>
+        <li>
+          <a href="<%= ar.url %>"><%= ar.label %></a>
+          <span class="count-badge"><%= ar.count %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <!-- 7. 热门标签 -->
+  <section class="widget">
+    <h2 class="widget-title">热门标签</h2>
+    <div class="tag-cloud">
+      <% site.tags.sort('-length').limit(16).forEach(function(t) { %>
+        <a class="tag-pill" href="/<%= t.path.replace(/index\.html$/, '') %>"><%= t.name %></a>
+      <% }); %>
+    </div>
+  </section>
+</aside>

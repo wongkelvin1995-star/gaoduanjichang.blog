@@ -1,0 +1,30 @@
+{
+  "name": "gaoduanjichang.blog",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "hexo clean && hexo generate",
+    "clean": "hexo clean",
+    "server": "hexo server",
+    "import-airports": "node scripts/import-airports.js",
+    "validate": "node scripts/validate-seo.js && node scripts/check-links.js"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "fuse.js": "^7.5.0",
+    "hexo": "^8.1.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.1",
+    "hexo-server": "^3.0.0"
+  }
+}

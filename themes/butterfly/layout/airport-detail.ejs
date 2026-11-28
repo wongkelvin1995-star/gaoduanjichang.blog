@@ -1,0 +1,73 @@
+<%
+  const b = page.brand;
+  const chapters = b.chapters || [];
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/airports/">机场品牌资料库</a>
+      <span>/</span>
+      <span aria-current="page"><%= b.name %></span>
+    </nav>
+
+    <article class="article-shell">
+      <header>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span class="badge">编辑资料序 #<%= b.order %></span>
+          <span class="badge">核验日期：<%= b.verificationDate %></span>
+        </div>
+        <h1 class="article-h1"><%= b.name %>（<%= b.enName %>）全维度资料研究档案</h1>
+        <div class="article-meta-bar">
+          <span>资料整理：高端机场编辑部</span>
+          <span>收录套餐：<%= b.planCount %> 条历史记录</span>
+          <% if (b.promoCode) { %><span>历史活动码：<code><%= b.promoCode %></code></span><% } %>
+        </div>
+
+        <div class="article-summary-box">
+          <strong>资料核验声明：</strong>本档案基于公开历史资料与委托方提供入口整理，不代表商家当前在售承诺或本站实测结论。
+          <% if (b.affiliateUrl) { %>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <a class="btn btn-primary" href="<%= b.affiliateUrl %>" target="_blank" rel="sponsored nofollow noopener">前往 <%= b.name %> 入口（推广链接）</a>
+              <span style="font-size:0.82rem;color:var(--text-muted);">含推广关系，购买前请核对实时条款 · <a href="/disclosure/">推广披露</a></span>
+            </div>
+          <% } %>
+        </div>
+      </header>
+
+      <div class="prose">
+        <% chapters.forEach(function(ch) {
+          if (!ch.content) return;
+        %>
+          <h2 id="ch-<%= ch.num %>"><%= ch.num %>. <%= ch.title %></h2>
+          <%- render_md(ch.content) %>
+        <% }); %>
+      </div>
+    </article>
+  </div>
+
+  <aside class="sidebar" aria-label="品牌档案目录">
+    <section class="widget toc-widget desktop-toc">
+      <h2 class="widget-title">26 章节档案导航</h2>
+      <ul class="toc-list">
+        <% chapters.forEach(function(ch) { if (!ch.content) return; %>
+          <li><a href="#ch-<%= ch.num %>"><%= ch.num %>. <%= ch.title %></a></li>
+        <% }); %>
+      </ul>
+    </section>
+
+    <section class="widget">
+      <h2 class="widget-title">快速信息卡</h2>
+      <ul class="widget-list">
+        <li><span>品牌名称</span><strong><%= b.name %></strong></li>
+        <li><span>英文/别名</span><span><%= b.enName %></span></li>
+        <li><span>收录套餐数</span><span><%= b.planCount %> 条</span></li>
+        <li><span>核验日期</span><span><%= b.verificationDate %></span></li>
+      </ul>
+      <div style="margin-top:12px;">
+        <a class="btn btn-outline" href="/airports/" style="width:100%;justify-content:center;">返回品牌资料库</a>
+      </div>
+    </section>
+  </aside>
+</div>

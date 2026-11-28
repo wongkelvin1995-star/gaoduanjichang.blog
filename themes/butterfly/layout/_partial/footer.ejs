@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="site-brand" style="margin-bottom:10px;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          </span>
+          <span>高端机场 · Premium Network</span>
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.65;">
+          专注高品质网络服务、IEPL/IPLC 专业线路架构、长期使用价值与透明资料研究。核心理念：品质优先 · 专业线路 · 长期价值 · 透明研究。
+        </p>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 10px;font-size:0.95rem;">核心栏目</h3>
+        <ul class="footer-links">
+          <% (theme.menu || []).forEach(function(item) { %>
+            <li><a href="<%= item.url %>"><%= item.label %></a></li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 10px;font-size:0.95rem;">站点说明与合规</h3>
+        <ul class="footer-links">
+          <% ((theme.footer && theme.footer.links) || []).forEach(function(fl) { %>
+            <li><a href="<%= fl.url %>"><%= fl.label %></a></li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span><%= (theme.footer && theme.footer.copyright) || '© 2026 gaoduanjichang.blog · 高端机场' %></span>
+      <span>部分外部品牌链接含推广关系，详情请参阅 <a href="/disclosure/">推广关系披露</a></span>
+    </div>
+  </div>
+</footer>

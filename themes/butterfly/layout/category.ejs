@@ -1,0 +1,46 @@
+<%
+  const catName = page.category;
+  const catMeta = (theme.categories_meta || []).find(c => c.name === catName) || {};
+  const posts = page.posts ? page.posts.sort('-date').toArray() : [];
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/categories/">分类</a><span>/</span><span aria-current="page"><%= catName %></span>
+    </nav>
+
+    <div class="article-shell" style="margin-bottom:20px;">
+      <h1 class="article-h1"><%= catName %></h1>
+      <p style="margin:0 0 10px;color:var(--text-secondary);">
+        <%= catMeta.desc || '围绕该主题的深度技术解析、选购框架与研究文章列表。' %>
+      </p>
+      <div style="font-size:0.85rem;color:var(--text-muted);">
+        本分类共收录 <strong><%= posts.length %></strong> 篇原创文章 · 相关入口：<a href="/recommend/">机场推荐对比</a> | <a href="/tutorials/">专线技术专题</a> | <a href="/airports/">18家品牌资料库</a>
+      </div>
+    </div>
+
+    <div class="article-list">
+      <% posts.forEach(function(post) {
+        const postUrl = '/' + post.path.replace(/index\.html$/, '');
+        const coverSrc = post.cover || '/images/cover-default.svg';
+      %>
+        <article class="article-card">
+          <a class="article-card-cover" href="<%= postUrl %>">
+            <img src="<%= coverSrc %>" width="440" height="275" loading="lazy" alt="<%= post.title %>">
+          </a>
+          <div class="article-card-body">
+            <div>
+              <h2 class="article-card-title"><a href="<%= postUrl %>"><%= post.title %></a></h2>
+              <p class="article-card-excerpt"><%= clean_excerpt(post, 125) %></p>
+            </div>
+            <div class="article-card-meta">
+              <span><%= post.date ? post.date.format('YYYY-MM-DD') : '' %></span>
+              <a href="<%= postUrl %>" style="font-weight:600;">阅读全文 →</a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

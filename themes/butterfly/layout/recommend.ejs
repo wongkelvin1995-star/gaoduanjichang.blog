@@ -1,0 +1,88 @@
+<%
+  const airportsData = get_airports();
+  const brands = airportsData.brands || [];
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span aria-current="page">机场推荐</span>
+    </nav>
+
+    <article class="article-shell">
+      <h1 class="article-h1">2026 优质机场研究与综合对比</h1>
+      <div class="article-summary-box">
+        <strong>研究声明：</strong>本站不是机场服务商官方网站，而是基于公开资料与统一研究框架的内容平台。下表展示顺序为编辑资料整理顺序，不构成实测性能排行榜。部分品牌入口含推广关系，已按规范使用 <code>rel="sponsored nofollow"</code> 标注，详见 <a href="/disclosure/">推广关系披露</a>。
+      </div>
+
+      <div class="prose">
+        <%- wrap_tables(page.content) %>
+
+        <h2>一、Premium Network Evaluation 评价框架</h2>
+        <p>高端机场研究围绕八个核心维度展开。在未完成同口径多日实测前，本站不生成星级评分、推荐指数或性能排行榜。</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>评价维度</th><th>建议权重</th><th>核心考察内容</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>网络线路与架构</td><td>25%</td><td>IEPL、IPLC、BGP、CN2 与中转/直连架构透明度</td></tr>
+              <tr><td>网络稳定性</td><td>20%</td><td>晚高峰（20:00–23:00）延迟波动、抖动与丢包表现</td></tr>
+              <tr><td>长期服务可靠性</td><td>15%</td><td>域名连续性、运营记录、条款透明度</td></tr>
+              <tr><td>隐私与安全政策</td><td>10%</td><td>订阅凭证保护、账户安全与日志政策说明</td></tr>
+              <tr><td>全球节点覆盖</td><td>10%</td><td>香港、日本、新加坡、台湾、美国、欧洲等区域覆盖</td></tr>
+              <tr><td>AI及流媒体支持</td><td>10%</td><td>ChatGPT、Claude、Netflix、YouTube 4K 兼容说明</td></tr>
+              <tr><td>套餐长期价值</td><td>5%</td><td>周期实付价格、折算月均成本与每GB单价</td></tr>
+              <tr><td>客户服务</td><td>5%</td><td>工单响应机制、退款与升级条款明确程度</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>二、18 家机场品牌公开资料横向索引</h2>
+        <p>以下数据整理自各品牌公开档案（核验日期：<%= airportsData.generatedAt %>），点击品牌名称可查看完整的 26 章节深度研究报告。</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>展示序</th>
+                <th>品牌名称</th>
+                <th>收录套餐数</th>
+                <th>最低月付参考</th>
+                <th>外部标注线路/协议</th>
+                <th>研究档案</th>
+                <th>官方/推广入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% brands.forEach(function(b) {
+                const monthlyPlans = (b.plans || []).filter(p => p.cycle && p.cycle.includes('月'));
+                const minMonthly = monthlyPlans.length ? monthlyPlans[0].price : (b.plans && b.plans[0] ? b.plans[0].price : '待核实');
+                const protoShort = (b.protocols || '').split('。')[0].slice(0, 40) || '详见档案';
+              %>
+                <tr>
+                  <td><%= b.order %></td>
+                  <td>
+                    <a href="<%= b.url %>" style="font-weight:700;"><%= b.name %></a>
+                  </td>
+                  <td><%= b.planCount %> 条</td>
+                  <td><%= minMonthly %></td>
+                  <td><%= protoShort %></td>
+                  <td><a href="<%= b.url %>">26章档案 →</a></td>
+                  <td>
+                    <% if (b.affiliateUrl) { %>
+                      <a href="<%= b.affiliateUrl %>" target="_blank" rel="sponsored nofollow noopener">访问入口</a>
+                    <% } else { %>
+                      <span>暂无</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

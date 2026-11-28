@@ -1,0 +1,156 @@
+<%
+  const catsMeta = theme.categories_meta || [];
+  const airportsData = get_airports();
+  const totalPosts = site.posts.length;
+  const totalBrands = airportsData.totalBrands || 0;
+  const verifiedDate = airportsData.generatedAt || '2026-11-27';
+
+  // Pick 6 representative editorial picks covering all major areas (no fake view counts)
+  const pickSlugs = ['iepl-vs-iplc', 'selection-guide', 'airport-value', 'peak-hours', 'netflix-4k', 'ai-productivity'];
+  const allPosts = site.posts.sort('-date').toArray();
+  const picks = pickSlugs
+    .map(s => allPosts.find(p => (p.slug || '') === s || p.path.includes('/' + s + '/')))
+    .filter(Boolean);
+%>
+
+<section class="about-hero" style="padding:36px 0 40px;">
+  <div class="about-container">
+    <nav class="breadcrumb" aria-label="面包屑导航" style="margin-bottom:14px;">
+      <a href="/">首页</a><span>/</span><span aria-current="page">文章分类</span>
+    </nav>
+    <span class="rec-eyebrow">PREMIUM NETWORK KNOWLEDGE CENTER</span>
+    <h1 class="about-h1" style="font-size:2.45rem;">高端机场 · 八大核心研究与内容分类</h1>
+    <p class="about-subtitle">从品牌选购到专业网络技术，建立完整的高品质网络知识体系。</p>
+    <div class="about-hero-copy" style="margin-top:12px;">
+      <p>本站围绕高端机场推荐、品牌对比、旗舰套餐、专业专线技术、网络性能、全球节点、高清流媒体及AI海外办公八大方向建立系统化内容体系。</p>
+      <p>通过品牌资料整理、技术原理解析、套餐成本研究及实际场景分析，帮助用户深入了解不同网络服务的特点、技术差异与长期使用价值，建立更加理性的高端机场选购标准。</p>
+    </div>
+
+    <div class="cat-stats-row">
+      <div class="cat-stat-pill"><strong>8</strong> 大核心研究分类</div>
+      <div class="cat-stat-pill"><strong><%= totalPosts %></strong> 篇已发布原创文章</div>
+      <div class="cat-stat-pill"><strong><%= totalBrands %></strong> 家已收录机场品牌</div>
+      <div class="cat-stat-pill">资料更新：<strong><%= verifiedDate %></strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="about-page-body" style="padding:36px 0 56px;">
+  <div class="about-container">
+
+    <!-- 八大核心分类卡片（桌面端双列，移动端单列） -->
+    <section aria-label="八大核心研究分类">
+      <div class="cat-hub-grid">
+        <% catsMeta.forEach(function(cm, idx) {
+          const catObj = site.categories.findOne({ name: cm.name });
+          const catPosts = catObj ? catObj.posts.sort('-date').toArray() : [];
+          const cnt = catPosts.length;
+          const repPosts = catPosts.slice(0, 2);
+          const numStr = cm.num || String(idx + 1).padStart(2, '0');
+          const dirs = cm.directions || [];
+        %>
+          <article class="cat-hub-card">
+            <div>
+              <div class="cat-hub-top">
+                <div class="cat-hub-title-wrap">
+                  <span class="cat-hub-icon" aria-hidden="true">
+                    <% if (cm.icon === 'shield') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <% } else if (cm.icon === 'compare') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+                    <% } else if (cm.icon === 'value') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <% } else if (cm.icon === 'network') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/></svg>
+                    <% } else if (cm.icon === 'activity') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <% } else if (cm.icon === 'globe') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <% } else if (cm.icon === 'tv') { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+                    <% } else { %>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                    <% } %>
+                  </span>
+                  <div>
+                    <span class="cat-hub-num"><%= numStr %></span>
+                    <h2 class="cat-hub-title"><a href="<%= cm.url %>"><%= cm.name %></a></h2>
+                  </div>
+                </div>
+                <span class="cat-count-badge"><%= cnt %> 篇文章</span>
+              </div>
+
+              <p class="cat-hub-desc"><%= cm.desc %></p>
+
+              <% if (dirs.length) { %>
+                <div class="cat-dir-tags" aria-label="核心研究方向">
+                  <% dirs.forEach(function(d) { %>
+                    <span class="cat-dir-tag"><%= d %></span>
+                  <% }); %>
+                </div>
+              <% } %>
+
+              <% if (repPosts.length) { %>
+                <div class="cat-rep-box">
+                  <div class="cat-rep-label">代表性研究文章：</div>
+                  <ul class="cat-rep-list">
+                    <% repPosts.forEach(function(rp) { %>
+                      <li><a href="/<%= rp.path.replace(/index\.html$/, '') %>"><%= rp.title %></a></li>
+                    <% }); %>
+                  </ul>
+                </div>
+              <% } %>
+            </div>
+
+            <div class="cat-hub-footer">
+              <a class="btn btn-outline" href="<%= cm.url %>" style="width:100%;justify-content:center;">查看全部分类文章（<%= cnt %>）→</a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- 06. 编辑精选文章（无真实阅读量统计，不使用虚假热门排名） -->
+    <section class="about-section" aria-labelledby="editorial-picks-title">
+      <div class="section-header" style="margin-bottom:20px;">
+        <h2 id="editorial-picks-title" class="about-h2" style="margin:0;">编辑精选文章</h2>
+        <a href="/articles/" style="font-size:0.9rem;font-weight:600;">浏览全部 <%= totalPosts %> 篇文章 →</a>
+      </div>
+      <div class="about-grid-3">
+        <% picks.forEach(function(pk) {
+          const pUrl = '/' + pk.path.replace(/index\.html$/, '');
+          const firstCat = pk.categories && pk.categories.length ? pk.categories.toArray()[0] : null;
+        %>
+          <article class="about-value-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="badge"><%= firstCat ? firstCat.name : '专题研究' %></span>
+                <span style="font-size:0.78rem;color:var(--text-muted);"><%= (pk.updated || pk.date) ? (pk.updated || pk.date).format('YYYY-MM-DD') : '' %></span>
+              </div>
+              <h3><a href="<%= pUrl %>" style="color:#102B3C;"><%= pk.title %></a></h3>
+              <p style="margin-top:8px;"><%= clean_excerpt(pk, 96) %></p>
+            </div>
+            <a class="about-card-link" href="<%= pUrl %>">阅读全文 →</a>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- 07. 底部阅读引导 -->
+    <section class="about-section" aria-labelledby="cat-guide-title">
+      <div class="about-card" style="padding:28px;">
+        <h2 id="cat-guide-title" class="about-h2" style="margin-top:0;">不知道从哪个研究分类开始？</h2>
+        <p style="margin:0 0 18px;">
+          如果您正在选择高端机场，可以优先阅读机场品牌研究及套餐价值分析；如果您更关注网络速度与连接稳定性，可以从专业线路技术及网络性能分析开始；对于流媒体及AI办公用户，建议进一步了解对应的使用场景专题。
+        </p>
+        <div class="about-grid-4">
+          <a class="about-nav-card" href="/articles/selection-guide/"><strong>高端机场选购指南</strong><span>2026系统决策框架 →</span></a>
+          <a class="about-nav-card" href="/#airport-recommendations"><strong>本站机场推荐</strong><span>18家品牌精选概览 →</span></a>
+          <a class="about-nav-card" href="/#airport-comparison"><strong>机场套餐综合对比</strong><span>价格/流量/线路筛选 →</span></a>
+          <a class="about-nav-card" href="/articles/"><strong>全部技术研究文章</strong><span>完整 <%= totalPosts %> 篇索引 →</span></a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

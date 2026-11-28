@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 275" width="440" height="275" role="img" aria-label="IEPL / IPLC">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E4EFEF"/>
+      <stop offset="100%" stop-color="#C7DDDD"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="275" fill="url(#g)"/>
+  <rect x="65" y="75" width="90" height="125" rx="8" fill="#087D79" opacity="0.14"/><rect x="175" y="55" width="90" height="145" rx="8" fill="#087D79" opacity="0.22"/><rect x="285" y="75" width="90" height="125" rx="8" fill="#087D79" opacity="0.14"/><path d="M110,138 L220,128 L330,138" stroke="#087D79" stroke-width="3" fill="none"/>
+  <rect x="20" y="208" width="400" height="48" rx="8" fill="#FFFFFF" opacity="0.88"/>
+  <text x="36" y="232" font-family="sans-serif" font-size="16" font-weight="700" fill="#233745">IEPL / IPLC</text>
+  <text x="36" y="249" font-family="sans-serif" font-size="12" fill="#647684">专线网络架构对比</text>
+</svg>

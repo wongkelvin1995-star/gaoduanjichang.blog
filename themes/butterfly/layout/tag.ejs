@@ -1,0 +1,39 @@
+<%
+  const posts = page.posts ? page.posts.sort('-date').toArray() : [];
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tags/">标签</a><span>/</span><span aria-current="page"><%= page.tag %></span>
+    </nav>
+
+    <div class="article-shell" style="margin-bottom:20px;">
+      <h1 class="article-h1">标签：<%= page.tag %></h1>
+      <p style="margin:0;color:var(--text-secondary);">共收录 <%= posts.length %> 篇相关研究文章。</p>
+    </div>
+
+    <div class="article-list">
+      <% posts.forEach(function(post) {
+        const postUrl = '/' + post.path.replace(/index\.html$/, '');
+        const coverSrc = post.cover || '/images/cover-default.svg';
+      %>
+        <article class="article-card">
+          <a class="article-card-cover" href="<%= postUrl %>">
+            <img src="<%= coverSrc %>" width="440" height="275" loading="lazy" alt="<%= post.title %>">
+          </a>
+          <div class="article-card-body">
+            <div>
+              <h2 class="article-card-title"><a href="<%= postUrl %>"><%= post.title %></a></h2>
+              <p class="article-card-excerpt"><%= clean_excerpt(post, 120) %></p>
+            </div>
+            <div class="article-card-meta">
+              <span><%= post.date ? post.date.format('YYYY-MM-DD') : '' %></span>
+              <a href="<%= postUrl %>" style="font-weight:600;">阅读全文 →</a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

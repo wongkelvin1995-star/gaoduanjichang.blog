@@ -1,0 +1,32 @@
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">全站搜索</span>
+    </nav>
+
+    <div class="article-shell">
+      <h1 class="article-h1">全站中文与品牌检索</h1>
+      <p style="margin:0 0 16px;color:var(--text-secondary);">
+        支持检索全部原创文章标题、正文、18 家机场品牌名称及别名、IEPL/IPLC 等技术名词及套餐资料。支持键盘方向键（↑/↓）与回车直达。
+      </p>
+
+      <div class="sidebar-search-form" style="margin-bottom:14px;">
+        <input id="page-search-input" type="search" placeholder="输入关键词，如：高端机场、灵动云、IEPL、晚高峰、Netflix、ChatGPT..." aria-label="全站搜索框" autofocus>
+      </div>
+
+      <p id="search-stats" style="font-size:0.86rem;color:var(--text-muted);margin:0 0 14px;">正在加载搜索索引…</p>
+
+      <div id="search-suggestions" style="margin-bottom:16px;">
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:8px;">常用检索词：</div>
+        <div class="tag-cloud">
+          <% ['高端机场', '灵动云', '暮光', 'FlyV', 'IEPL', 'IPLC', '稳定性', '晚高峰', 'Netflix', 'YouTube', 'ChatGPT', 'Claude', '旗舰套餐'].forEach(function(kw) { %>
+            <button type="button" class="tag-pill js-quick-search" data-q="<%= kw %>" style="cursor:pointer;"><%= kw %></button>
+          <% }); %>
+        </div>
+      </div>
+
+      <div id="search-results"></div>
+    </div>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

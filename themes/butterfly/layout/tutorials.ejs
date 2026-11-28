@@ -1,0 +1,53 @@
+<%
+  const networkCat = site.categories.findOne({ name: '专业线路技术' });
+  const perfCat = site.categories.findOne({ name: '网络性能分析' });
+  const networkPosts = networkCat ? networkCat.posts.sort('-date').toArray() : [];
+  const perfPosts = perfCat ? perfCat.posts.sort('-date').toArray() : [];
+%>
+<div class="container main-layout">
+  <div class="main-column">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span aria-current="page">核心专题</span>
+    </nav>
+
+    <article class="article-shell">
+      <h1 class="article-h1">专业网络线路技术专题</h1>
+      <div class="article-summary-box">
+        本专题系统拆解 IEPL、IPLC、BGP、CN2、中转与直连等底层网络架构，以及带宽、延迟、抖动、丢包率与晚高峰拥塞的可复现评估方法。
+      </div>
+
+      <div class="prose">
+        <%- wrap_tables(page.content) %>
+
+        <h2>一、专线与传输架构专题（<%= networkPosts.length %> 篇）</h2>
+        <div class="article-list">
+          <% networkPosts.forEach(function(post) {
+            const postUrl = '/' + post.path.replace(/index\.html$/, '');
+          %>
+            <div class="panel-card" style="padding:14px 18px;">
+              <h3 style="margin:0 0 6px;font-size:1.04rem;"><a href="<%= postUrl %>"><%= post.title %></a></h3>
+              <p style="margin:0 0 6px;font-size:0.88rem;color:var(--text-secondary);"><%= clean_excerpt(post, 120) %></p>
+              <div style="font-size:0.8rem;color:var(--text-muted);"><%= post.date ? post.date.format('YYYY-MM-DD') : '' %> · <a href="<%= postUrl %>">阅读全文 →</a></div>
+            </div>
+          <% }); %>
+        </div>
+
+        <h2 style="margin-top:28px;">二、网络性能与晚高峰测试专题（<%= perfPosts.length %> 篇）</h2>
+        <div class="article-list">
+          <% perfPosts.forEach(function(post) {
+            const postUrl = '/' + post.path.replace(/index\.html$/, '');
+          %>
+            <div class="panel-card" style="padding:14px 18px;">
+              <h3 style="margin:0 0 6px;font-size:1.04rem;"><a href="<%= postUrl %>"><%= post.title %></a></h3>
+              <p style="margin:0 0 6px;font-size:0.88rem;color:var(--text-secondary);"><%= clean_excerpt(post, 120) %></p>
+              <div style="font-size:0.8rem;color:var(--text-muted);"><%= post.date ? post.date.format('YYYY-MM-DD') : '' %> · <a href="<%= postUrl %>">阅读全文 →</a></div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </article>
+  </div>
+  <%- partial('_partial/sidebar') %>
+</div>

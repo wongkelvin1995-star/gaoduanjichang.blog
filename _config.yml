@@ -1,0 +1,142 @@
+# Hexo Configuration - gaoduanjichang.blog (Butterfly PRO)
+title: 高端机场
+subtitle: 2026高端机场推荐、优质专线机场与网络技术研究
+description: 高端机场专注于2026高端机场推荐、优质网络服务研究及IEPL、IPLC等专业线路解析，提供机场品牌档案、旗舰套餐价格对比、网络性能知识、AI办公及流媒体使用指南，帮助用户了解高品质机场的选购标准与长期使用价值。
+keywords:
+  - 高端机场
+  - 2026高端机场推荐
+  - 优质机场推荐
+  - IEPL专线
+  - IPLC专线
+  - 机场推荐
+author: 高端机场编辑部
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://gaoduanjichang.blog
+root: /
+permalink: articles/:slug/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+  - robots.txt
+  - "*.txt"
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: []
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  enable: true
+  line_number: false
+  auto_detect: false
+  tab_replace: "  "
+  wrap: true
+  hljs: false
+
+# Category & Tag
+default_category: 高端机场研究
+category_map:
+  高端机场研究: premium
+  机场品牌对比: comparison
+  套餐与长期价值: value
+  专业线路技术: network
+  网络性能分析: performance
+  全球节点研究: nodes
+  流媒体研究: streaming
+  AI与海外办公: applications
+
+tag_map:
+  高端机场: gao-duan-ji-chang
+  IEPL: iepl
+  IPLC: iplc
+  CN2: cn2
+  BGP: bgp
+  专线机场: zhuan-xian-ji-chang
+  中转机场: zhong-zhuan-ji-chang
+  晚高峰: wan-gao-feng
+  网络稳定性: wang-luo-wen-ding-xing
+  流媒体: liu-mei-ti
+  Netflix: netflix
+  YouTube: youtube
+  ChatGPT: chatgpt
+  Claude: claude
+  AI办公: ai-ban-gong
+  长期价值: chang-qi-jia-zhi
+  隐私安全: yin-si-an-quan
+  全球节点: quan-qiu-jie-dian
+  旗舰套餐: qi-jian-tao-can
+  选购指南: xuan-gou-zhi-nan
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: mtime
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Theme
+theme: butterfly
+
+# Marked renderer
+marked:
+  gfm: true
+  pedantic: false
+  breaks: false
+  sanitize: false
+  tables: true
+  smartLists: true
+  smartypants: false
+  headerIds: true
+  autolink: true
+
+# Index Generator (Home displays curated featured list + dynamic posts)
+index_generator:
+  path: ""
+  per_page: 12
+  order_by: -date
+
+# Archive Generator
+archive_generator:
+  enabled: true
+  per_page: 20
+  yearly: true
+  monthly: true
+  daily: false
+
+# Category Generator
+category_generator:
+  per_page: 12
+
+# Tag Generator
+tag_generator:
+  per_page: 12
+
+# IndexNow Configuration (Set key when deploying)
+indexnow:
+  key: "gaoduanjichang-2026-indexnow-key"
+  host: "gaoduanjichang.blog"

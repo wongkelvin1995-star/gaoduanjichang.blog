@@ -1,0 +1,206 @@
+# Butterfly PRO Theme Configuration for gaoduanjichang.blog
+# Reference: 02_Butterfly_PRO.md
+
+brand:
+  name: 高端机场
+  en_name: Premium Network
+  tagline: 2026 高品质网络研究博客
+  domain: gaoduanjichang.blog
+  author: 高端机场编辑部
+  author_bio: 专注于高品质机场服务与专业网络线路研究，围绕网络质量、线路架构、长期稳定性、隐私保护、流媒体及AI办公等实际场景，提供深入、清晰且具有资料依据的选购分析与技术指南。
+
+menu:
+  - label: 首页
+    url: /
+    id: home
+  - label: 机场推荐
+    url: /recommend/
+    id: recommend
+  - label: 核心专题
+    url: /tutorials/
+    id: tutorials
+  - label: 全部文章
+    url: /articles/
+    id: articles
+  - label: 分类
+    url: /categories/
+    id: categories
+  - label: 归档
+    url: /archives/
+    id: archives
+  - label: 关于
+    url: /about/
+    id: about
+
+hero:
+  h1: 高端机场 · 2026高品质机场推荐与专业专线研究
+  subtitle: 高品质网络线路、专业专线解析与长期使用指南
+  intro: 高端机场专注于高品质机场服务、优质网络线路及长期使用价值研究，围绕IEPL、IPLC、BGP、CN2等网络架构，持续整理机场品牌资料、旗舰套餐、线路特点、设备兼容性及服务可靠性。
+  intro_paragraphs:
+    - 高端机场专注于高品质机场服务、优质网络线路及长期使用价值研究，围绕IEPL、IPLC、BGP、CN2等网络架构，持续整理机场品牌资料、旗舰套餐、线路特点、设备兼容性及服务可靠性。
+    - 本站结合不同预算与使用场景，为关注高速网络、低延迟连接、流媒体观看、AI办公、多设备使用及长期稳定连接的用户提供系统化的选购参考、套餐分析及专业技术知识。
+    - 我们关注的不仅是网络速度，更重视品牌信息透明度、线路质量、长期使用成本与服务体验，帮助用户建立理性的高端机场选购标准。
+  image: /images/hero-lake.webp
+  image_fallback: /images/hero-lake.svg
+  image_alt: 清晨薄雾中的宁静自然高山湖泊与倒影
+
+core_entries:
+  - title: 高端机场研究
+    url: /recommend/
+    desc: 品牌研究、旗舰套餐、服务可靠性与长期使用价值分析。
+    icon: layers
+  - title: 专线技术专题
+    url: /tutorials/
+    desc: 深入解析 IEPL、IPLC、BGP、CN2 等线路架构与网络性能。
+    icon: network
+  - title: 使用与选购指南
+    url: /categories/applications/
+    desc: 结合流媒体、AI办公与全球节点需求，提供实用选购思路。
+    icon: book
+
+featured_articles:
+  - iepl-vs-iplc
+  - long-term
+  - peak-hours
+  - netflix
+  - chatgpt
+  - airport-value
+  - privacy-security
+
+series:
+  - title: 高端机场线路基础
+    url: /categories/network/
+    desc: 了解 IEPL、IPLC、BGP 与 CN2 等核心线路架构与技术差异。
+    icon: route
+  - title: 带宽、延迟与丢包
+    url: /categories/performance/
+    desc: 掌握关键网络性能指标的含义、测试方法与晚高峰评估标准。
+    icon: activity
+  - title: 流媒体网络原理
+    url: /categories/streaming/
+    desc: 解析 Netflix、YouTube 4K/8K 与原生 IP 的网络传输与解锁原理。
+    icon: tv
+  - title: AI办公网络需求
+    url: /categories/applications/
+    desc: 分析 ChatGPT、Claude、Gemini 与海外远程办公的网络稳定性需求。
+    icon: cpu
+  - title: 长期使用选购标准
+    url: /categories/value/
+    desc: 从套餐价值、服务商可靠性与隐私保护维度建立选购框架。
+    icon: shield
+
+categories_meta:
+  - name: 高端机场研究
+    slug: premium
+    url: /categories/premium/
+    num: "01"
+    icon: shield
+    seo_title: 高端机场研究专题：品牌定位、旗舰服务与长期选购标准｜高端机场
+    desc: 深入研究高端机场品牌定位、旗舰服务、网络质量、品牌信誉及长期使用价值，为不同使用需求的用户提供系统化的机场选购参考。
+    directions:
+      - 高端机场推荐
+      - 旗舰套餐
+      - 品牌信誉
+      - 长期使用价值
+  - name: 机场品牌对比
+    slug: comparison
+    url: /categories/comparison/
+    num: "02"
+    icon: compare
+    seo_title: 机场品牌对比专题：多维度资料对比、售后条款与信誉核查｜高端机场
+    desc: 围绕机场品牌定位、套餐价格、线路架构、服务信息及设备兼容性进行多维度比较，帮助用户了解不同品牌之间的实际差异。
+    directions:
+      - 机场品牌对比
+      - 品牌档案
+      - 信誉核查
+      - 机场选购标准
+  - name: 套餐与长期价值
+    slug: value
+    url: /categories/value/
+    num: "03"
+    icon: value
+    seo_title: 套餐与长期价值专题：每GB成本、年付风险与旗舰套餐分析｜高端机场
+    desc: 深入分析月付、季付、半年付、年付及一次性流量包，研究套餐实付价格、流量规则、每GB成本及长期订阅支出。
+    directions:
+      - 旗舰套餐
+      - 机场价格
+      - 年付成本
+      - 购买风险
+  - name: 专业线路技术
+    slug: network
+    url: /categories/network/
+    num: "04"
+    icon: network
+    seo_title: 专业线路技术专题：IEPL、IPLC、BGP与CN2架构深度解析｜高端机场
+    desc: 系统解析IEPL、IPLC、BGP、CN2、中转与直连等不同线路架构，研究网络传输技术、线路成本及使用场景。
+    directions:
+      - IEPL专线
+      - IPLC专线
+      - BGP网络
+      - CN2线路
+  - name: 网络性能分析
+    slug: performance
+    url: /categories/performance/
+    num: "05"
+    icon: activity
+    seo_title: 网络性能分析专题：带宽、延迟、丢包、抖动与晚高峰测速｜高端机场
+    desc: 围绕网络带宽、连接延迟、丢包率、网络抖动、晚高峰拥塞及连接可靠性进行技术研究，提供可复现的网络测试方法。
+    directions:
+      - 机场测速
+      - 低延迟网络
+      - 晚高峰性能
+      - 网络稳定性
+  - name: 全球节点研究
+    slug: nodes
+    url: /categories/nodes/
+    num: "06"
+    icon: globe
+    seo_title: 全球节点研究专题：港日新台美韩欧节点延迟与覆盖对比｜高端机场
+    desc: 研究香港、日本、新加坡、台湾、美国、韩国及欧洲节点的网络特点、地区差异、路由知识及实际适用场景。
+    directions:
+      - 全球节点
+      - 地区选择
+      - 跨境网络
+      - 节点延迟
+  - name: 流媒体研究
+    slug: streaming
+    url: /categories/streaming/
+    num: "07"
+    icon: tv
+    seo_title: 高清流媒体研究专题：Netflix、YouTube 4K/8K与原生IP指南｜高端机场
+    desc: 围绕Netflix、YouTube、Disney+等流媒体平台，研究4K/8K视频带宽需求、地区限制、IP条件及网络连接体验。
+    directions:
+      - 4K流媒体
+      - Netflix使用场景
+      - YouTube高清视频
+      - 流媒体网络性能
+  - name: AI与海外办公
+    slug: applications
+    url: /categories/applications/
+    num: "08"
+    icon: cpu
+    seo_title: AI与海外办公专题：ChatGPT、Claude、远程办公与跨境网络｜高端机场
+    desc: 针对ChatGPT、Claude、Gemini、跨境电商、远程办公及多设备连接等场景，研究网络可靠性、设备适配及长期使用成本。
+    directions:
+      - AI工具网络需求
+      - 跨境办公
+      - 远程工作
+      - 多设备连接
+
+footer:
+  links:
+    - label: 机场品牌资料库
+      url: /airports/
+    - label: 研究标准
+      url: /methodology/
+    - label: 关于本站
+      url: /about/
+    - label: 联系与纠错
+      url: /contact/
+    - label: 推广披露
+      url: /disclosure/
+    - label: 隐私政策
+      url: /privacy/
+    - label: 网站地图
+      url: /sitemap/
+  copyright: "© 2026 gaoduanjichang.blog · 高端机场"
