@@ -243,8 +243,28 @@ img {
 }
 
 @media (max-width: 960px) {
-  .main-nav, .header-search { display: none; }
+  .main-nav, .header-search, .header-github-link { display: none; }
   .mobile-actions { display: flex; }
+}
+
+.header-github-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.header-github-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
 }
 
 .mobile-drawer {
